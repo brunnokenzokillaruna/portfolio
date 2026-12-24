@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/static/css/main.04d352ae.css",
-    "main.js": "/static/js/main.bbb02217.js",
-    "static/js/453.1407b060.chunk.js": "/static/js/453.1407b060.chunk.js",
-    "static/media/hero.jpeg": "/static/media/hero.3309260b84995e525d22.jpeg",
-    "static/media/careertrack.png": "/static/media/careertrack.880036e15d44bde2f0cb.png",
-    "static/media/wealthwise.png": "/static/media/wealthwise.8d232b12a19bfc72257f.png",
-    "static/media/grandeur.png": "/static/media/grandeur.270736c2a731e8565bd6.png",
-    "static/media/infostream.png": "/static/media/infostream.4d14674f2a169885b587.png",
-    "static/media/TriviaGame.png": "/static/media/TriviaGame.b280eedf42c08a15711f.png",
-    "static/media/picture.jpeg": "/static/media/picture.296bc6adc130e9ec6195.jpeg",
+    "main.css": "/static/css/main.0da8ccac.css",
+    "main.js": "/static/js/main.881486e8.js",
+    "static/js/453.e8180d91.chunk.js": "/static/js/453.e8180d91.chunk.js",
+    "static/media/picture.webp": "/static/media/picture.b26bf39439be7e2486a1.webp",
+    "static/media/careertrack.webp": "/static/media/careertrack.f2f323d06096b5c6f470.webp",
+    "static/media/grandeur.webp": "/static/media/grandeur.883721891bacb2423415.webp",
+    "static/media/wealthwise.webp": "/static/media/wealthwise.73d3de7081e989a01023.webp",
+    "static/media/TriviaGame.webp": "/static/media/TriviaGame.d061889a16bde99098fa.webp",
+    "static/media/infostream.webp": "/static/media/infostream.f8c7751af27fd955e636.webp",
+    "static/media/hero.webp": "/static/media/hero.deb79799b6c14478b111.webp",
     "static/media/postgresql-plain.svg": "/static/media/postgresql-plain.d12d6f99e3eca125c2ccb8400ffdcf41.svg",
     "static/media/jenkins-line.svg": "/static/media/jenkins-line.fef0018b094cef12ec6cb7056d96a35c.svg",
     "static/media/nodejs-plain-wordmark.svg": "/static/media/nodejs-plain-wordmark.cbca7b8451193a36729ce17212b55839.svg",
@@ -52,19 +52,19 @@
     "static/media/csharp-plain.svg": "/static/media/csharp-plain.3afc987fa339e5880ed7751edba82c7d.svg",
     "static/media/supabase-original.svg": "/static/media/supabase-original.2f9db422d9cc4b93e7326e9241cb8799.svg",
     "static/media/tailwindcss-original.svg": "/static/media/tailwindcss-original.cd831531e57e2a267d6743d09500f6db.svg",
-    "static/media/figma-original.svg": "/static/media/figma-original.04ccf3f63424fa8f628cdff68665718d.svg",
     "index.html": "/index.html",
+    "static/media/figma-original.svg": "/static/media/figma-original.04ccf3f63424fa8f628cdff68665718d.svg",
     "static/media/css3-plain.svg": "/static/media/css3-plain.98b752ceeec82dffd3b36431b68b9b4f.svg",
     "static/media/external-link.svg": "/static/media/external-link.285b23d458f9d74787d585f7d34118d6.svg",
     "static/media/linkedin.svg": "/static/media/linkedin.d6895599cbd46f61d115aa94b3838e7d.svg",
     "static/media/html5-plain.svg": "/static/media/html5-plain.9f225cbc6068006a20bebf9c13f5906f.svg",
     "static/media/npm-original-wordmark.svg": "/static/media/npm-original-wordmark.8b035ef977e15ac637d43d7caee537d1.svg",
-    "main.04d352ae.css.map": "/static/css/main.04d352ae.css.map",
-    "main.bbb02217.js.map": "/static/js/main.bbb02217.js.map",
-    "453.1407b060.chunk.js.map": "/static/js/453.1407b060.chunk.js.map"
+    "main.0da8ccac.css.map": "/static/css/main.0da8ccac.css.map",
+    "main.881486e8.js.map": "/static/js/main.881486e8.js.map",
+    "453.e8180d91.chunk.js.map": "/static/js/453.e8180d91.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.04d352ae.css",
-    "static/js/main.bbb02217.js"
+    "static/css/main.0da8ccac.css",
+    "static/js/main.881486e8.js"
   ]
 }
