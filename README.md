@@ -27,7 +27,7 @@ npm start
 
 ## Deployment
 
-The site is deployed on GitHub Pages at: https://brunnokenzokillaruna.github.io/portfolio/
+The site is deployed on GitHub Pages at: https://portfolio.pineclair.com/
 
 ## Building and Deploying
 
