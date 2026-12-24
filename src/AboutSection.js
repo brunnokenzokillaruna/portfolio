@@ -3,7 +3,7 @@ import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import useIntersectionObserver from './useIntersectionObserver';
 import './AboutSection.css';
-import picture from './images/picture.jpeg';
+import picture from './images/picture.webp';
 
 // About section with scroll-based animations
 function AboutSection() {

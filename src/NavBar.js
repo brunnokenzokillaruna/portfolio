@@ -21,14 +21,6 @@ function NavBar() {
     localStorage.setItem('preferred-language', lng);
   };
 
-  // Restore user's language preference
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('preferred-language');
-    if (savedLanguage) {
-      i18n.changeLanguage(savedLanguage);
-    }
-  }, [i18n]);
-
   // Auto-collapse mobile menu on link click
   const handleNavLinkClick = () => {
     const navbarToggler = document.querySelector('.navbar-toggler');

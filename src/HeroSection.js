@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './HeroSection.css';
-import heroImage from './images/hero.jpeg';
+import heroImage from './images/hero.webp';
 
 // Landing section with dynamic language support
 function HeroSection() {

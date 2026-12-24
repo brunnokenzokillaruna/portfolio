@@ -189,12 +189,22 @@ const resources = {
   }
 };
 
-// Initialize i18n with English as default language
+// Start in the language the visitor chose last time, so every section renders in it from the first paint
+const getInitialLanguage = () => {
+  try {
+    const savedLanguage = localStorage.getItem('preferred-language');
+    return Object.keys(resources).includes(savedLanguage) ? savedLanguage : 'en';
+  } catch {
+    return 'en';
+  }
+};
+
+// Initialize i18n
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'en',
+    lng: getInitialLanguage(),
     interpolation: {
       escapeValue: false,
     }
