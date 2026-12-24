@@ -44,6 +44,22 @@
   text-align: left;
 }
 
+/* The site palette, in turns: black, cream, brown */
+.project-panel:nth-child(3n + 1) {
+  --panel-bg: #1A1A1A;
+  --panel-ink: #EAE3D7;
+}
+
+.project-panel:nth-child(3n + 2) {
+  --panel-bg: #EAE3D7;
+  --panel-ink: #1A1A1A;
+}
+
+.project-panel:nth-child(3n) {
+  --panel-bg: #A19073;
+  --panel-ink: #1A1A1A;
+}
+
 /* Darkens the panel while the next one covers it */
 .project-panel::after {
   content: '';
@@ -117,7 +133,7 @@
   font-family: "Archivo Black", sans-serif;
   font-size: clamp(1.75rem, 4vw, 3.5rem);
   line-height: 1;
-  color: #A89777;
+  color: #A19073;
 }
 
 .panel-placeholder span:nth-child(even) {
