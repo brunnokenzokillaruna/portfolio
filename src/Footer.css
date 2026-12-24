@@ -29,7 +29,7 @@
   color: var(--primary-text-color);
   cursor: pointer;
   font-size: 0.9rem;
-  transition: all 0.3s ease;
+  transition: color 0.3s linear, opacity 0.2s ease, transform var(--press-duration) var(--ease-out);
   opacity: 0.9;
   padding: 16px 0;
   white-space: nowrap;
@@ -51,13 +51,17 @@
 .arrow-icon {
   width: 16px;
   height: 16px;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s var(--ease-out);
   opacity: 0.8;
   margin: -4px 0;
   display: block;
 }
 
 /* Interactive states */
+.BackToTop:active {
+  transform: scale(0.97);
+}
+
 .BackToTop:hover {
   opacity: 1;
 }
