@@ -20,8 +20,8 @@ function AboutSection() {
         {/* Bio text with fade-in */}
         <div className={`AboutText col-lg-6 ${isRevealed ? 'visible' : ''}`}>
           <p>{t('Introducing myself in a nutshell: Who am I?')}</p>
-          <p className="paragraph">{t('about_background')}</p>
           <p className="paragraph">{t('about_work')}</p>
+          <p className="paragraph">{t('about_training')}</p>
         </div>
         
         {/* Profile image with fade-in */}

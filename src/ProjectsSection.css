@@ -1,15 +1,11 @@
-/* Font for section titles */
+/* Font for section titles and project names */
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
 /* Main section layout */
 .ProjectsSection {
   width: 100%;
   background-color: var(--background-color);
-  padding: 120px 0 100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden; /* Prevent content overflow */
+  padding-top: 120px;
 }
 
 /* Section title with fade-in effect */
@@ -30,118 +26,144 @@
   opacity: 1;
 }
 
-.projects-container {
-  width: 100%;
-  max-width: 1248px;
-  padding: 0 24px;
+/* Each project fills the screen, and the next one slides over it.
+   usePanelStack.js sets --stick-top, --enter and --covered. */
+.project-panel {
+  --name-size: min(calc(92vw / (var(--name-length) * 0.68)), 15vw, 34vh);
+  position: sticky;
+  top: var(--stick-top, 0px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px 40px 40px; /* clears the fixed menu */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  overflow: hidden;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
   text-align: left;
 }
 
-/* Featured projects: one full-width row each, image side alternating */
-.projects-featured {
-  display: grid;
-  gap: 96px;
-  margin-bottom: 112px;
+/* Darkens the panel while the next one covers it */
+.project-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--covered, 0) * 0.6);
+  pointer-events: none;
 }
 
-/* Other projects: two columns */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 80px 48px;
-}
-
-/* Project card */
-.project-card {
-  color: var(--primary-text-color);
-  /* Entrance uses opacity and translate, so it never fights the hover transforms */
-  opacity: 0;
-  translate: 0 16px;
-  transition: opacity 0.5s var(--ease-out) var(--reveal-delay, 0ms),
-    translate 0.5s var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-.project-card.revealed {
-  opacity: 1;
-  translate: none;
-}
-
-.project-card.featured {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+/* Image with the name crossing it: solid behind, outlined in front */
+.panel-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 56px;
+  justify-content: center;
+  transform: translateY(calc(var(--covered, 0) * -12vh));
 }
 
-/* Project image */
-.project-preview {
+.panel-name {
+  margin: 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: var(--name-size);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  /* Both copies are centered on the same point and move together, so the outline always lines up */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + (1 - var(--enter, 1)) * 18vw), calc(-50% + var(--name-rise, 0px)));
+}
+
+.panel-frame {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  width: min(56vw, calc((100vh - 330px) * 1.5));
+  min-width: 320px;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 12px;
-  background: var(--secondary-text-color);
+  background: #1A1A1A;
 }
 
-.project-image {
-  display: block;
+.panel-name.outlined {
+  color: transparent;
+  -webkit-text-stroke: 2px #EAE3D7;
+  mix-blend-mode: difference; /* light over dark areas, dark over light ones */
+  pointer-events: none;
+}
+
+.panel-image {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  transition: transform 0.4s var(--ease-out);
+  transform: scale(calc(1.25 - var(--enter, 1) * 0.25));
 }
 
 /* Projects without an image: a short exchange, one voice on each side */
-.project-placeholder {
+.panel-placeholder {
+  width: 100%;
   height: 100%;
-  padding: 8%;
+  padding: 6%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: "Archivo Black", sans-serif;
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
   line-height: 1;
-  color: #EAE3D7;
+  color: #A89777;
 }
 
-.project-placeholder span:nth-child(even) {
+.panel-placeholder span:nth-child(even) {
   align-self: flex-end;
-  color: #1A1A1A;
 }
 
-/* Project details */
-.project-content {
-  padding-top: 24px;
-}
-
-.featured .project-content {
-  padding-top: 0;
-}
-
-.project-header {
+/* Details under the image */
+.panel-details {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin-bottom: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 64px;
 }
 
-.project-title {
-  margin: 0;
-  font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.panel-description {
+  max-width: 52ch;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
-.featured .project-title {
-  font-size: 2.25rem;
+.panel-tech {
+  max-width: 70ch;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.8;
 }
 
-.project-year {
-  font-size: 1rem;
+.panel-side {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-year {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 12px 0 0;
+  font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
-  opacity: 0.75;
 }
 
-.development-tag {
+.panel-status {
   padding: 3px 10px;
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -149,53 +171,32 @@
   font-weight: 500;
 }
 
-.project-description {
-  max-width: 60ch;
-  margin-bottom: 12px;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-
-.project-tech {
-  max-width: 60ch;
-  margin-bottom: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  opacity: 0.75;
-}
-
 /* Links */
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-
 .project-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--primary-text-color);
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--panel-ink);
   border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--primary-text-color);
+  white-space: nowrap;
+  color: var(--panel-ink);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease,
     transform var(--press-duration) var(--ease-out);
 }
 
 .project-link.website {
-  background: var(--primary-text-color);
-  color: var(--background-color);
+  background: var(--panel-ink);
+  color: var(--panel-bg);
 }
 
 .project-link:focus-visible {
-  outline: 2px solid var(--secondary-text-color);
-  outline-offset: 3px;
+  outline: 2px solid var(--panel-ink);
+  outline-offset: 4px;
 }
 
 .project-link:active {
@@ -222,12 +223,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-card:hover .project-image {
-    transform: scale(1.02);
-  }
-
   .project-link.github:hover {
-    background: rgba(141, 124, 96, 0.2);
+    background: var(--panel-ink);
+    color: var(--panel-bg);
   }
 
   /* The arrow leans the way the link goes: out */
@@ -236,44 +234,30 @@
   }
 }
 
-@media (min-width: 769px) {
-  .projects-featured .project-card:nth-child(even) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .projects-featured .project-card:nth-child(even) .project-preview {
-    order: 1;
-  }
-
-  /* The right-hand card of each row follows the left one */
-  .projects-grid .project-card:nth-child(even) {
-    --reveal-delay: 70ms;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
+@media (max-width: 1024px) {
   .ProjectsTitle {
     font-size: 2.5rem;
     margin-bottom: 3.5rem;
   }
 
-  .project-card.featured {
-    gap: 32px;
+  .project-panel {
+    padding: 96px 24px 32px;
   }
 
-  .featured .project-title {
-    font-size: 1.75rem;
+  .panel-frame {
+    width: min(62vw, calc((100vh - 380px) * 1.5));
   }
 
-  .projects-grid {
-    gap: 64px 32px;
+  .panel-details {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-/* Mobile: one column, image above the text */
+/* Mobile: the name breaks into one word per line and crosses the top edge of the image */
 @media (max-width: 768px) {
   .ProjectsSection {
-    padding: 80px 0 64px;
+    padding-top: 80px;
   }
 
   .ProjectsTitle {
@@ -281,48 +265,60 @@
     margin-bottom: 3rem;
   }
 
-  .projects-container {
-    padding: 0 16px;
+  .project-panel {
+    --name-size: min(calc(90vw / (var(--word-length) * 0.68)), 19vw);
+    --name-rise: -26vw; /* half the image height */
+    padding: 92px 16px 28px;
+    gap: 24px;
   }
 
-  .projects-featured {
-    gap: 56px;
-    margin-bottom: 56px;
+  .panel-stage {
+    padding-top: var(--name-size);
   }
 
-  .projects-grid,
-  .project-card.featured {
-    grid-template-columns: minmax(0, 1fr);
+  /* The image sits below the center by half that padding, so the solid copy follows it */
+  .panel-stage > .panel-name {
+    top: calc(50% + var(--name-size) / 2);
   }
 
-  .projects-grid {
-    gap: 56px;
+  .panel-name span {
+    display: block;
   }
 
-  .project-card.featured {
-    gap: 20px;
+  /* Clears the name, which crosses the top of the frame */
+  .panel-placeholder {
+    padding-top: calc(var(--name-size) * 1.1);
   }
 
-  .project-content {
-    padding-top: 20px;
+  .panel-name.outlined {
+    -webkit-text-stroke-width: 1.25px;
   }
 
-  .featured .project-title,
-  .project-title {
-    font-size: 1.625rem;
+  .panel-frame {
+    width: 78vw;
+    min-width: 0;
   }
 
-  .project-placeholder {
-    font-size: clamp(2.25rem, 12vw, 4.5rem);
+  .panel-description {
+    font-size: 1rem;
+  }
+
+  .panel-side {
+    flex-wrap: wrap;
+  }
+
+  .panel-year {
+    flex-basis: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
-    translate: none;
+  .panel-name {
+    transform: translate(-50%, calc(-50% + var(--name-rise, 0px)));
   }
 
-  .project-card:hover .project-image,
+  .panel-stage,
+  .panel-image,
   .project-link:hover .link-icon {
     transform: none;
   }
