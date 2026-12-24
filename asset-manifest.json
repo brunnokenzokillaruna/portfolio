@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.0da8ccac.css",
-    "main.js": "/static/js/main.881486e8.js",
+    "main.css": "/static/css/main.85a9338d.css",
+    "main.js": "/static/js/main.db2b369b.js",
     "static/js/453.e8180d91.chunk.js": "/static/js/453.e8180d91.chunk.js",
     "static/media/picture.webp": "/static/media/picture.b26bf39439be7e2486a1.webp",
     "static/media/careertrack.webp": "/static/media/careertrack.f2f323d06096b5c6f470.webp",
@@ -28,7 +28,7 @@
     "static/media/xcode-plain.svg": "/static/media/xcode-plain.51ae4daaa3d29e1c86f6693bd9b032ff.svg",
     "static/media/postman-plain.svg": "/static/media/postman-plain.ebd7be7927e11d738871480f1737701b.svg",
     "static/media/graphql-plain.svg": "/static/media/graphql-plain.a29b76669f6b9fcfe63049418788bc2f.svg",
-    "static/media/github-original.svg": "/static/media/github-original.9484eaae932589c9527e59dd78489009.svg",
+    "static/media/github-original.svg": "/static/media/github-original.9484eaae932589c9527e.svg",
     "static/media/blazor-original.svg": "/static/media/blazor-original.47c4a1e55c4d1f027338435405c39433.svg",
     "static/media/mariadb-original.svg": "/static/media/mariadb-original.783704f2f8f90f896265e4a2067d98a4.svg",
     "static/media/go-original-wordmark.svg": "/static/media/go-original-wordmark.542d6ac653dee4985b04ae0956913d03.svg",
@@ -51,20 +51,20 @@
     "static/media/json-original.svg": "/static/media/json-original.741d48e8799f25c973e424f952a27e34.svg",
     "static/media/csharp-plain.svg": "/static/media/csharp-plain.3afc987fa339e5880ed7751edba82c7d.svg",
     "static/media/supabase-original.svg": "/static/media/supabase-original.2f9db422d9cc4b93e7326e9241cb8799.svg",
-    "static/media/tailwindcss-original.svg": "/static/media/tailwindcss-original.cd831531e57e2a267d6743d09500f6db.svg",
     "index.html": "/index.html",
+    "static/media/tailwindcss-original.svg": "/static/media/tailwindcss-original.cd831531e57e2a267d6743d09500f6db.svg",
     "static/media/figma-original.svg": "/static/media/figma-original.04ccf3f63424fa8f628cdff68665718d.svg",
     "static/media/css3-plain.svg": "/static/media/css3-plain.98b752ceeec82dffd3b36431b68b9b4f.svg",
-    "static/media/external-link.svg": "/static/media/external-link.285b23d458f9d74787d585f7d34118d6.svg",
+    "static/media/external-link.svg": "/static/media/external-link.285b23d458f9d74787d5.svg",
     "static/media/linkedin.svg": "/static/media/linkedin.d6895599cbd46f61d115aa94b3838e7d.svg",
     "static/media/html5-plain.svg": "/static/media/html5-plain.9f225cbc6068006a20bebf9c13f5906f.svg",
     "static/media/npm-original-wordmark.svg": "/static/media/npm-original-wordmark.8b035ef977e15ac637d43d7caee537d1.svg",
-    "main.0da8ccac.css.map": "/static/css/main.0da8ccac.css.map",
-    "main.881486e8.js.map": "/static/js/main.881486e8.js.map",
+    "main.85a9338d.css.map": "/static/css/main.85a9338d.css.map",
+    "main.db2b369b.js.map": "/static/js/main.db2b369b.js.map",
     "453.e8180d91.chunk.js.map": "/static/js/453.e8180d91.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.0da8ccac.css",
-    "static/js/main.881486e8.js"
+    "static/css/main.85a9338d.css",
+    "static/js/main.db2b369b.js"
   ]
 }
