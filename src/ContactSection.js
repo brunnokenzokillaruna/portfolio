@@ -110,21 +110,12 @@ const ContactSection = () => {
             type: 'success'
           });
           e.target.reset();
-        } else if (fetchError.name === 'TypeError' && fetchError.message.includes('fetch')) {
-          // In production, if it looks like a CORS error, assume success
-          console.warn('Potential CORS error in production, assuming form submission was successful:', fetchError);
-          setFormStatus({
-            message: t('Thank you for reaching out! Your message has been sent successfully.'),
-            type: 'success'
-          });
-          e.target.reset();
         } else {
-          // For other errors in production, show error message
+          // Never report success when the request failed: the message was not delivered
           throw fetchError;
         }
       }
     } catch (error) {
-      // Only show error for non-CORS related issues
       console.error('Form submission error:', error);
       setFormStatus({
         message: t('Oops! Something went wrong. Please try again.'),
