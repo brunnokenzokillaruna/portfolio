@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import useIntersectionObserver from './useIntersectionObserver';
 import './ProjectsSection.css';
 
-import projectImage1 from './images/projects/infostream.png';
-import projectImage2 from './images/projects/grandeur.png';
-import projectImage3 from './images/projects/wealthwise.png';
-import projectImage4 from './images/projects/TriviaGame.png';
-import projectImage5 from './images/projects/careertrack.png';
+import projectImage1 from './images/projects/infostream.webp';
+import projectImage2 from './images/projects/grandeur.webp';
+import projectImage3 from './images/projects/wealthwise.webp';
+import projectImage4 from './images/projects/TriviaGame.webp';
+import projectImage5 from './images/projects/careertrack.webp';
 import githubIcon from './images/github-original.svg';
 import externalLinkIcon from './images/external-link.svg';
 
