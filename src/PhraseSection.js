@@ -13,7 +13,7 @@ function PhraseSection() {
       <div className="container">
         {/* Tagline */}
         <p>
-          {t('Picture a place where tech and creativity come together, making your online presence better. I turn new ideas into great digital projects, focusing on cool designs and strong tech to push your brand into the top of the digital world.')}
+          {t('phrase')}
         </p>
       </div>
     </section>

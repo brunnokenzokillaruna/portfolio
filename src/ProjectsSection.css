@@ -1,15 +1,11 @@
-/* Font for section titles */
+/* Font for section titles and project names */
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
 /* Main section layout */
 .ProjectsSection {
   width: 100%;
   background-color: var(--background-color);
-  padding: 120px 0 0; /* Remove bottom padding completely */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden; /* Prevent content overflow */
+  padding-top: 120px;
 }
 
 /* Section title with fade-in effect */
@@ -30,308 +26,238 @@
   opacity: 1;
 }
 
-/* Grid layout for project cards */
-.projects-container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: min-content; /* Important: Let grid items determine their height */
-  gap: 48px;
-  margin-bottom: 0; /* Remove bottom margin */
-  padding-bottom: 60px; /* Add padding to bottom to create space between projects and contact */
-}
-
-/* Individual project card styling */
-.project-card {
-  background: var(--background-color);
-  border-radius: 16px;
-  border: 1px solid rgba(161, 144, 115, 0.1);
-  /* Entrance uses opacity and translate; hover uses transform, so they never fight */
-  opacity: 0;
-  translate: 0 16px;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease,
-    background-color 0.5s linear,
-    opacity 0.5s var(--ease-out) var(--reveal-delay, 0ms),
-    translate 0.5s var(--ease-out) var(--reveal-delay, 0ms);
-  display: grid; /* Change to grid layout */
-  grid-template-rows: auto 1fr; /* Auto height for preview, 1fr for content */
-  min-height: 0; /* Important: Prevent grid item expansion */
-  height: 100%; /* Fill grid cell */
-}
-
-.project-card.revealed {
-  opacity: 1;
-  translate: none;
-}
-
-/* The right-hand card of each row follows the left one */
-@media (min-width: 769px) {
-  .project-card:nth-child(even) {
-    --reveal-delay: 70ms;
-  }
-}
-
-/* Project image container */
-.project-preview {
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-  border-radius: 16px 16px 0 0;
-  background: rgba(0, 0, 0, 0.05);
-  position: relative; /* Added for positioning the development badge */
-}
-
-.project-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--ease-out);
-}
-
-/* Project placeholder for projects without images */
-.project-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(161, 144, 115, 0.2), rgba(161, 144, 115, 0.05));
-  font-size: 8rem;
-  font-weight: 700;
-  color: var(--secondary-text-color);
-  opacity: 0.7;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* Development badge for projects in development */
-.development-badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 2;
-}
-
-.development-badge span {
-  background: var(--primary-button-bg-color);
-  color: var(--primary-button-text-color);
-  padding: 8px 16px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  border-radius: 4px;
-  transform: rotate(-15deg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  text-transform: uppercase;
-}
-
-/* Development tag in project metadata */
-.development-tag {
-  display: inline-block;
-  font-size: 13px;
-  background: var(--primary-button-bg-color);
-  color: var(--primary-button-text-color);
-  padding: 4px 8px;
-  border-radius: 4px;
-  margin-left: 8px;
-  font-weight: 500;
-}
-
-/* Project details section */
-.project-content {
-  padding: 24px;
+/* Each project fills the screen, and the next one slides over it.
+   usePanelStack.js sets --stick-top, --enter and --covered. */
+.project-panel {
+  --name-size: min(calc(92vw / (var(--name-length) * 0.68)), 15vw, 34vh);
+  position: sticky;
+  top: var(--stick-top, 0px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px 40px 40px; /* clears the fixed menu */
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  min-height: 0; /* Important: Prevent content expansion */
+  gap: 32px;
+  overflow: hidden;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  text-align: left;
 }
 
-/* Project title and links area */
-.project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px; /* Add gap for better spacing */
+/* Darkens the panel while the next one covers it */
+.project-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--covered, 0) * 0.6);
+  pointer-events: none;
 }
 
-.project-meta {
+/* Image with the name crossing it: solid behind, outlined in front */
+.panel-stage {
   flex: 1;
-  min-width: 0; /* Important: Allow text truncation */
-}
-
-.project-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--secondary-text-color);
-  margin-bottom: 8px;
-}
-
-.project-year {
-  font-size: 14px;
-  color: var(--secondary-text-color);
-  font-weight: 500;
-}
-
-/* External link buttons */
-.project-links {
-  display: flex;
-  gap: 12px;
-  margin-left: 16px;
-}
-
-.project-link {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
-  color: var(--primary-text-color);
-  background: transparent;
-  border: 1px solid var(--secondary-text-color);
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease,
-    transform var(--press-duration) var(--ease-out);
+  transform: translateY(calc(var(--covered, 0) * -12vh));
+}
+
+.panel-name {
+  margin: 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: var(--name-size);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  /* Both copies are centered on the same point and move together, so the outline always lines up */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + (1 - var(--enter, 1)) * 18vw), calc(-50% + var(--name-rise, 0px)));
+}
+
+.panel-frame {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  width: min(56vw, calc((100vh - 330px) * 1.5));
+  min-width: 320px;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
+  background: #1A1A1A;
 }
 
-.project-link svg {
-  width: 20px;
-  height: 20px;
+.panel-name.outlined {
+  color: transparent;
+  -webkit-text-stroke: 2px #EAE3D7;
+  mix-blend-mode: difference; /* light over dark areas, dark over light ones */
+  pointer-events: none;
 }
 
-.project-link svg path {
-  fill: currentColor;
+.panel-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(calc(1.25 - var(--enter, 1) * 0.25));
 }
 
+/* Projects without an image: a short exchange, one voice on each side */
+.panel-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: #A89777;
+}
+
+.panel-placeholder span:nth-child(even) {
+  align-self: flex-end;
+}
+
+/* Details under the image */
+.panel-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 64px;
+}
+
+.panel-description {
+  max-width: 52ch;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.panel-tech {
+  max-width: 70ch;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.panel-side {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-year {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 12px 0 0;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-status {
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Links */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--panel-ink);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--panel-ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform var(--press-duration) var(--ease-out);
+}
+
+.project-link.website {
+  background: var(--panel-ink);
+  color: var(--panel-bg);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--panel-ink);
+  outline-offset: 4px;
+}
+
+.project-link:active {
+  transform: scale(0.97);
+}
+
+/* Icons are masks filled with the text color, so they always match the label */
 .link-icon {
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
+  background-color: currentColor;
   transition: transform 0.2s var(--ease-out);
 }
 
-/* Icon theming for dark/light modes */
-[data-theme='dark'] .project-link svg path,
-[data-theme='dark'] .project-link img {
-  fill: var(--primary-text-color) !important;
-  color: var(--primary-text-color) !important;
-  filter: brightness(0) saturate(100%) invert(93%) sepia(5%) saturate(694%) hue-rotate(7deg) brightness(97%) contrast(91%);
+.website .link-icon {
+  -webkit-mask: url('./images/external-link.svg') center / contain no-repeat;
+  mask: url('./images/external-link.svg') center / contain no-repeat;
 }
 
-[data-theme='light'] .project-link svg path,
-[data-theme='light'] .project-link img {
-  fill: var(--primary-text-color) !important;
-  color: var(--primary-text-color) !important;
-  filter: brightness(0) saturate(100%) invert(10%) sepia(0%) saturate(1784%) hue-rotate(157deg) brightness(92%) contrast(97%);
+.github .link-icon {
+  -webkit-mask: url('./images/github-original.svg') center / contain no-repeat;
+  mask: url('./images/github-original.svg') center / contain no-repeat;
 }
 
-/* Project description area */
-.project-body {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-height: 0; /* Important: Prevent content expansion */
-}
-
-.project-description {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--primary-text-color);
-  opacity: 0.9;
-  max-width: 100%; /* Ensure text wrapping */
-  overflow-wrap: break-word; /* Handle long words */
-  text-align: justify; /* Justify text */
-}
-
-/* Technology tags */
-.project-tech-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto; /* Push to bottom */
-  justify-content: center; /* Center tech tags */
-}
-
-.tech-tag {
-  padding: 6px 12px;
-  background: rgba(161, 144, 115, 0.1);
-  color: var(--secondary-text-color);
-  border-radius: 16px;
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-/* Interactive animations */
 @media (hover: hover) and (pointer: fine) {
-  .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  }
-
-  .project-card:hover .project-image {
-    transform: scale(1.02);
-  }
-
-  .project-link:hover {
-    background: var(--primary-button-bg-color);
-    color: var(--primary-button-text-color);
-    border-color: var(--primary-button-text-color);
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  .project-link:hover .link-icon {
-    transform: scale(1.2);
-    filter: brightness(0) saturate(100%) invert(100%) !important;
-  }
-
-  .project-link.github:hover,
-  .project-link.website:hover {
-    background: var(--primary-button-bg-color);
-    border-color: var(--primary-button-text-color);
+  .project-link.github:hover {
+    background: var(--panel-ink);
+    color: var(--panel-bg);
   }
 
   /* The arrow leans the way the link goes: out */
   .project-link.website:hover .link-icon {
-    transform: translate(1px, -1px) scale(1.1);
+    transform: translate(2px, -2px);
   }
 }
 
-.project-link:active {
-  transform: scale(0.94);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card {
-    translate: none;
+@media (max-width: 1024px) {
+  .ProjectsTitle {
+    font-size: 2.5rem;
+    margin-bottom: 3.5rem;
   }
 
-  .project-card:hover,
-  .project-card:hover .project-image {
-    transform: none;
+  .project-panel {
+    padding: 96px 24px 32px;
+  }
+
+  .panel-frame {
+    width: min(62vw, calc((100vh - 380px) * 1.5));
+  }
+
+  .panel-details {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-.tech-tag:hover {
-  background: var(--secondary-text-color);
-  color: var(--background-color);
-  transform: translateY(-2px);
-}
-
-/* Responsive layouts */
-/* Mobile (up to 768px) */
+/* Mobile: the name breaks into one word per line and crosses the top edge of the image */
 @media (max-width: 768px) {
   .ProjectsSection {
-    padding: 80px 0 0; /* Reduce top padding for mobile */
+    padding-top: 80px;
   }
 
   .ProjectsTitle {
@@ -339,157 +265,61 @@
     margin-bottom: 3rem;
   }
 
-  .projects-container {
-    grid-template-columns: 1fr; /* Single column for mobile */
-    gap: 32px;
-    padding: 0 16px;
-    padding-bottom: 40px;
+  .project-panel {
+    --name-size: min(calc(90vw / (var(--word-length) * 0.68)), 19vw);
+    --name-rise: -26vw; /* half the image height */
+    padding: 92px 16px 28px;
+    gap: 24px;
   }
 
-  .project-preview {
-    height: 220px; /* Reduce image height on mobile */
+  .panel-stage {
+    padding-top: var(--name-size);
   }
 
-  .project-content {
-    padding: 20px;
+  /* The image sits below the center by half that padding, so the solid copy follows it */
+  .panel-stage > .panel-name {
+    top: calc(50% + var(--name-size) / 2);
   }
 
-  .project-header {
-    flex-direction: column; /* Stack title and links vertically */
-    align-items: flex-start;
-    gap: 12px; /* Reduced gap for better spacing */
-    width: 100%; /* Ensure full width */
+  .panel-name span {
+    display: block;
   }
 
-  .project-meta {
-    width: 100%; /* Full width for meta section */
+  /* Clears the name, which crosses the top of the frame */
+  .panel-placeholder {
+    padding-top: calc(var(--name-size) * 1.1);
   }
 
-  .project-links {
-    margin-left: 0; /* Remove left margin */
-    margin-top: 0; /* Remove top margin as gap handles spacing */
-    align-self: flex-start; /* Align with the start of container */
+  .panel-name.outlined {
+    -webkit-text-stroke-width: 1.25px;
   }
 
-  .project-title {
-    font-size: 20px;
+  .panel-frame {
+    width: 78vw;
+    min-width: 0;
   }
 
-  .project-description {
-    font-size: 14px;
-    line-height: 1.5;
+  .panel-description {
+    font-size: 1rem;
   }
-  
-  .tech-tag {
-    padding: 5px 10px;
-    font-size: 12px;
+
+  .panel-side {
+    flex-wrap: wrap;
+  }
+
+  .panel-year {
+    flex-basis: 100%;
   }
 }
 
-/* Tablet (769px - 1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .ProjectsSection {
-    padding: 100px 0 0;
+@media (prefers-reduced-motion: reduce) {
+  .panel-name {
+    transform: translate(-50%, calc(-50% + var(--name-rise, 0px)));
   }
 
-  .ProjectsTitle {
-    font-size: 2.5rem;
-    margin-bottom: 3.5rem;
-  }
-
-  .projects-container {
-    grid-template-columns: repeat(2, 1fr); /* Two columns for tablets */
-    gap: 30px;
-    padding: 0 24px;
-    padding-bottom: 50px;
-  }
-
-  .project-preview {
-    height: 250px;
-  }
-
-  .project-content {
-    padding: 20px;
-  }
-
-  .project-title {
-    font-size: 22px;
-  }
-
-  .project-description {
-    font-size: 14px;
+  .panel-stage,
+  .panel-image,
+  .project-link:hover .link-icon {
+    transform: none;
   }
 }
-
-/* Small desktop (1025px - 1366px) */
-@media (min-width: 1025px) and (max-width: 1366px) {
-  .ProjectsSection {
-    padding: 120px 0 0;
-  }
-
-  .ProjectsTitle {
-    font-size: 2.8rem;
-  }
-
-  .projects-container {
-    gap: 40px;
-    padding-bottom: 60px;
-  }
-
-  .project-preview {
-    height: 280px;
-  }
-}
-
-/* Large desktop (1367px+) */
-@media (min-width: 1367px) {
-  .ProjectsSection {
-    padding: 120px 0 0;
-  }
-
-  .ProjectsTitle {
-    font-size: 3rem;
-  }
-  
-  .projects-container {
-    max-width: 1400px;
-    gap: 50px;
-    padding-bottom: 80px;
-  }
-  
-  .project-content {
-    padding: 30px;
-  }
-  
-  .project-title {
-    font-size: 26px;
-  }
-  
-  .project-description {
-    font-size: 16px;
-  }
-}
-
-/* Icon-specific styling */
-.github-icon {
-  width: 20px;
-  height: 20px;
-}
-
-.website-icon {
-  width: 19px;
-  height: 19px;
-}
-
-/* Dark mode styling for specific icons */
-[data-theme='dark'] .github-icon,
-[data-theme='dark'] .website-icon {
-  filter: brightness(0) invert(1);
-}
-
-/* Light mode styling for specific icons */
-[data-theme='light'] .github-icon,
-[data-theme='light'] .website-icon {
-  filter: brightness(0) invert(0.2);
-}
-
