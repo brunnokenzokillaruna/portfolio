@@ -18,7 +18,7 @@ const ContactSection = () => {
   useEffect(() => {
     if (window.location.hash === '#contact' && sectionRef.current) {
       setTimeout(() => {
-        sectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sectionRef.current.scrollIntoView({ block: 'start' });
       }, 200);
     }
   }, []);
@@ -47,8 +47,8 @@ const ContactSection = () => {
     if (isSubmitting) return;
     
     try {
+      // The previous message slides away while sending, so it is not cleared here
       setIsSubmitting(true);
-      setFormStatus({ message: '', type: '' });
 
       const formData = new FormData(e.target);
       
@@ -167,17 +167,31 @@ const ContactSection = () => {
                   disabled={isSubmitting}
                 ></textarea>
 
-                {formStatus.message && (
-                  <div className={`form-status ${formStatus.type}`}>
-                    {formStatus.message}
+                <div
+                  className={`form-status-slot ${formStatus.message && !isSubmitting ? 'open' : ''}`}
+                  role="status"
+                >
+                  <div className="form-status-clip">
+                    {formStatus.message && (
+                      <div className={`form-status ${formStatus.type}`}>
+                        {formStatus.type === 'success' && (
+                          <svg className="form-status-check" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+                          </svg>
+                        )}
+                        <span>{formStatus.message}</span>
+                      </div>
+                    )}
                   </div>
-                )}
+                </div>
                 
                 <button 
                   type="submit" 
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? t('Sending...') : t('Send message')}
+                  <span key={isSubmitting ? 'sending' : 'idle'} className="submit-label">
+                    {isSubmitting ? t('Sending...') : t('Send message')}
+                  </span>
                 </button>
               </form>
             </div>

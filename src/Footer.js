@@ -7,11 +7,11 @@ function Footer() {
   // Initialize translations
   const { t } = useTranslation();
 
-  // Smooth scroll to top handler
+  // Scroll to top; App.css makes it smooth unless the visitor prefers reduced motion
   const scrollToTop = () => {
     const heroSection = document.getElementById('hero-section');
     if (heroSection) {
-      heroSection.scrollIntoView({ behavior: 'smooth' });
+      heroSection.scrollIntoView();
     }
   };
 

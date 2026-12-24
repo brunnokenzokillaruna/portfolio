@@ -126,13 +126,32 @@
   border-radius: 5px;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, color 0.3s linear, opacity 0.2s ease,
+    box-shadow 0.2s ease, transform var(--press-duration) var(--ease-out);
 }
 
-.contact-form button:hover:not(:disabled) {
-  background: var(--hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .contact-form button:hover:not(:disabled) {
+    background: var(--hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.contact-form button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* "Send message" and "Sending..." fade in instead of swapping abruptly */
+.submit-label {
+  display: inline-block;
+  animation: contactFadeIn 200ms ease-out;
+}
+
+@keyframes contactFadeIn {
+  from {
+    opacity: 0;
+  }
 }
 
 .contact-form button:disabled {
@@ -141,10 +160,68 @@
 }
 
 /* Form status messages */
+/* The slot opens its height, so the button slides down instead of jumping */
+.form-status-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: -1rem; /* cancels the form gap while closed */
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 250ms var(--ease-out), margin-bottom 250ms var(--ease-out),
+    opacity 200ms ease, visibility 250ms;
+}
+
+.form-status-slot.open {
+  grid-template-rows: 1fr;
+  margin-bottom: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.form-status-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .form-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   padding: 1rem;
   border-radius: 5px;
-  margin: 1rem 0;
+}
+
+/* Check mark that draws itself once the message is sent */
+.form-status-check {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.form-status-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.form-status-slot.open .form-status-check path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 350ms var(--ease-out) 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-status-slot {
+    transition: opacity 200ms ease;
+  }
+
+  .form-status-slot.open .form-status-check path {
+    transition: none;
+  }
 }
 
 .form-status.success {
@@ -210,7 +287,8 @@
   gap: 0.8rem;
   color: var(--primary-text-color);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease,
+    box-shadow 0.2s ease, transform var(--press-duration) var(--ease-out);
   opacity: 0.9;
   padding: 0.5rem;
   border-radius: 5px;
@@ -221,8 +299,6 @@
 
 .social-link:hover {
   opacity: 1;
-  transform: translateY(-2px);
-  background: rgba(141, 124, 96, 0.1);
 }
 
 .social-link svg {
@@ -363,17 +439,23 @@
 }
 
 /* Social link hover effects */
-.social-links a:hover {
-  background-color: var(--primary-button-bg-color);
-  color: var(--primary-button-text-color);
-  transform: translateY(-4px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-button-text-color);
+@media (hover: hover) and (pointer: fine) {
+  .social-links a:hover {
+    background-color: var(--primary-button-bg-color);
+    color: var(--primary-button-text-color);
+    transform: translateY(-4px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-button-text-color);
+  }
+
+  .social-links a:hover img,
+  .social-links a:hover svg path {
+    filter: brightness(0) saturate(100%) invert(100%) !important;
+  }
 }
 
-.social-links a:hover img,
-.social-links a:hover svg path {
-  filter: brightness(0) saturate(100%) invert(100%) !important;
+.social-links a:active {
+  transform: scale(0.97);
 }
 
 .social-links img, .social-icon {
