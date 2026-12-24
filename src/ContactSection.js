@@ -129,8 +129,8 @@ const ContactSection = () => {
             {/* Contact form with Formspree integration */}
             <div className="contact-form-wrapper">
               <div className="contact-form-header">
-                <h3>{t("Got an incredible idea? Let's collaborate and turn it into reality.")}</h3>
-                <p>{t("Let's connect to create something amazing together or discuss opportunities for collaboration.")}</p>
+                <h3>{t('contact_heading')}</h3>
+                <p>{t('contact_intro')}</p>
               </div>
               
               <form onSubmit={handleSubmit} className="contact-form">
@@ -152,7 +152,7 @@ const ContactSection = () => {
                 
                 <textarea 
                   name="message" 
-                  placeholder={t('Your message')} 
+                  placeholder={t('contact_message')} 
                   rows="5" 
                   required 
                   disabled={isSubmitting}
