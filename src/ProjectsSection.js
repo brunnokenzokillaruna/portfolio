@@ -16,7 +16,7 @@ const projects = [
     name: "Wealth Wise",
     image: projectImage3,
     year: "2025",
-    technologies: ["React", "Tailwind", "JavaScript", "Node.js", "Express", "Supabase", "JWT", "RESTful", "Cursor AI Code Editor"],
+    technologies: ["React", "Tailwind CSS", "JavaScript", "Node.js", "Express", "Supabase", "JWT", "RESTful", "Cursor AI Code Editor"],
     website: "https://wealthwise-three.vercel.app/",
     description: "WealthWise_description"
   },
@@ -24,7 +24,7 @@ const projects = [
     name: "CareerTrack Pro",
     image: projectImage5,
     year: "2025",
-    technologies: ["Next.js", "React", "Tailwind", "TypeScript", "React-PDF/Renderer", "Supabase", "Gemini API", "Cursor AI Code Editor"],
+    technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "React-PDF/Renderer", "Supabase", "Gemini API", "Cursor AI Code Editor"],
     website: "https://careertrackpro.vercel.app/",
     description: "CareerTrackPro_description"
   },
@@ -32,7 +32,7 @@ const projects = [
     name: "LinguaTalk",
     year: "2025",
     status: "in-development",
-    technologies: ["React", "Node.js", "Web Speech API", "Express", "MongoDB", "TailwindCSS"],
+    technologies: ["React", "Node.js", "Web Speech API", "Express", "MongoDB", "Tailwind CSS"],
     description: "LinguaTalk_description"
   },
   {
@@ -82,7 +82,7 @@ const ProjectsSection = () => {
               {project.image && (
                 <img 
                   src={project.image} 
-                  alt={`${project.name} preview`} 
+                  alt={t('projectPreview', { name: project.name })} 
                   className="project-image" 
                   loading="lazy"
                 />
@@ -128,7 +128,7 @@ const ProjectsSection = () => {
                       className="project-link website"
                       aria-label={t('Visit live website')}
                     >
-                      <img src={externalLinkIcon} alt="External Link" className="link-icon" width="24" height="24" />
+                      <img src={externalLinkIcon} alt="" className="link-icon" width="24" height="24" />
                     </a>
                   )}
                 </div>

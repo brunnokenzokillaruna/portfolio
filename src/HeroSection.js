@@ -17,7 +17,7 @@ function HeroSection() {
     <section 
       id="hero-section" 
       className={`HeroSection d-flex flex-column justify-content-center align-items-center ${languageClass}`}
-      aria-label="Hero Section"
+      aria-label={t('Introduction')}
     >
       <div className="container text-center">
         {/* Background artwork */}

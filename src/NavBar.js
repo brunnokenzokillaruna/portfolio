@@ -48,7 +48,7 @@ function NavBar() {
         <a className="navbar-brand" href="/">
           <img
             src={imagePath}
-            alt="Kenzo Logo"
+            alt={t('Kenzo Logo')}
             className="nav-logo"
           />
         </a>
@@ -61,7 +61,7 @@ function NavBar() {
           data-bs-target="#navbarNav"
           aria-controls="navbarNav"
           aria-expanded="false"
-          aria-label="Toggle navigation"
+          aria-label={t('Toggle navigation')}
           data-theme={theme}
         >
           <span className="navbar-toggler-icon"></span>
@@ -88,6 +88,7 @@ function NavBar() {
           <div className="d-flex align-items-center">
             <select 
               className="form-select" 
+              aria-label={t('Select language')}
               onChange={(e) => changeLanguage(e.target.value)}
               value={i18n.language}
             >

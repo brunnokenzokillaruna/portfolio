@@ -73,20 +73,11 @@ const ContactSection = () => {
             });
             e.target.reset();
           } else {
-            // Try to get response data for detailed error if possible
-            let errorMessage = t('Oops! Something went wrong. Please try again.');
-            try {
-              const responseData = await response.json();
-              if (responseData && responseData.error) {
-                errorMessage = responseData.error;
-              }
-            } catch (jsonError) {
-              console.error('Error parsing JSON response:', jsonError);
-            }
-            
-            console.error('Formspree error status:', response.status);
+            // Formspree errors are always in English, so log the detail and show the translated message
+            const errorDetail = await response.text().catch(() => '');
+            console.error('Formspree error:', response.status, errorDetail);
             setFormStatus({
-              message: errorMessage,
+              message: t('Oops! Something went wrong. Please try again.'),
               type: 'error'
             });
           }
@@ -187,10 +178,10 @@ const ContactSection = () => {
               <div className="info-section">
                 <h3>{t('Contact Details')}</h3>
                 <p>
-                  <strong>{t('Email')}:</strong> brunnokenzokillaruna@gmail.com
+                  <strong>{t('Email')}{t('labelSeparator')}</strong> brunnokenzokillaruna@gmail.com
                 </p>
                 <p>
-                  <strong>{t('Phone')}:</strong> +1 (438) 372-6415
+                  <strong>{t('Phone')}{t('labelSeparator')}</strong> +1 (438) 372-6415
                 </p>
               </div>
 
@@ -201,7 +192,7 @@ const ContactSection = () => {
                     href="https://github.com/brunnokenzokillaruna" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
+                    aria-label={t('GitHub Profile')}
                     className="social-link"
                   >
                     <img src={githubIcon} alt="GitHub" className="social-icon" />
@@ -211,7 +202,7 @@ const ContactSection = () => {
                     href="https://www.linkedin.com/in/brunnokenzo/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    aria-label="LinkedIn Profile"
+                    aria-label={t('LinkedIn Profile')}
                     className="social-link"
                   >
                     <img src={linkedinIcon} alt="LinkedIn" className="social-icon" />
