@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import useIntersectionObserver from './useIntersectionObserver';
+import Reveal from './Reveal';
 import './ProjectsSection.css';
 
 import projectImage1 from './images/projects/infostream.webp';
@@ -74,7 +75,8 @@ const ProjectsSection = () => {
 
       <div className="projects-container">
         {projects.map((project, index) => (
-          <article 
+          <Reveal 
+            as="article"
             className="project-card" 
             key={`project-${index}`}
           >
@@ -148,7 +150,7 @@ const ProjectsSection = () => {
                 </div>
               </div>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -43,14 +43,14 @@
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 
 /* Text fade-in */
 .AboutText.visible {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
 }
 
 /* Bio text styling */
@@ -71,8 +71,9 @@
 .AboutImage {
   flex: 1 1 400px;
   opacity: 0;
-  transform: translateX(20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(16px);
+  /* Follows the text by a beat */
+  transition: opacity 0.6s var(--ease-out) 80ms, transform 0.6s var(--ease-out) 80ms;
   display: flex;
   justify-content: center;
 }
@@ -80,7 +81,7 @@
 /* Image fade-in */
 .AboutImage.visible {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
 }
 
 /* Profile image */
@@ -91,15 +92,13 @@
   object-fit: cover;
   border: 1px solid var(--border-color);
   border-radius: 15px;
-  opacity: 0;
-  transform: scale(0.95);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-/* Image scale animation */
-.AboutImage img.visible {
-  opacity: 1;
-  transform: scale(1);
+@media (prefers-reduced-motion: reduce) {
+  .AboutText,
+  .AboutImage {
+    transform: none;
+  }
 }
 
 /* Responsive layouts */

@@ -10,6 +10,10 @@
     --link-color: #A89777;
     --border-color: #1A1A1A;
     --hover: #2e2e2e;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --press-duration: 140ms;
   }
   
   /* Dark theme colors */

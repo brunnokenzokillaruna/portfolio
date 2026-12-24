@@ -4,13 +4,19 @@ import './NavBar.css';
 import KenzoLogo from './images/kenzo-light.svg';
 import KenzoLogo2 from './images/kenzo-dark.svg';
 import { useTheme } from './ThemeContext';
+import useActiveSection from './useActiveSection';
 import { useTranslation } from 'react-i18next';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
+// Sections tracked to mark the current link
+const SECTION_IDS = ['about', 'services', 'projects', 'contact'];
+
 function NavBar() {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
+  const activeSection = useActiveSection(SECTION_IDS);
+  const currentIf = (id) => (activeSection === id ? 'location' : undefined);
   
   // Set logo based on current theme
   const imagePath = theme === 'dark' ? KenzoLogo : KenzoLogo2;
@@ -71,16 +77,16 @@ function NavBar() {
         <div className="collapse navbar-collapse justify-content-center" id="navbarNav">
           <ul className="navbar-nav mx-auto">
             <li className="nav-item">
-              <a className="nav-link" href="#about">{t('About')}</a>
+              <a className="nav-link" href="#about" aria-current={currentIf('about')}>{t('About')}</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#services">{t('Services')}</a>
+              <a className="nav-link" href="#services" aria-current={currentIf('services')}>{t('Services')}</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#projects">{t('Projects')}</a>
+              <a className="nav-link" href="#projects" aria-current={currentIf('projects')}>{t('Projects')}</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link lets-talk-btn" href="#contact">{t("Let's Talk")}</a>
+              <a className="nav-link lets-talk-btn" href="#contact" aria-current={currentIf('contact')}>{t("Let's Talk")}</a>
             </li>
           </ul>
 
