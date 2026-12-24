@@ -10,14 +10,12 @@ import projectImage3 from './images/projects/wealthwise.webp';
 import projectImage4 from './images/projects/TriviaGame.webp';
 import projectImage5 from './images/projects/careertrack.webp';
 
-// To add or swap a project, edit this list. Each one fills the screen with its own colors:
-// "background" is the panel and "ink" the text on it.
+// To add or swap a project, edit this list. Each one fills the screen, and the panels
+// take turns with the site colors by position (see ProjectsSection.css).
 // Without an image, the words in "dialogue" (or the project name) fill the frame.
 const projects = [
   {
     name: "Wealth Wise",
-    background: "#1F2B26",
-    ink: "#EAE3D7",
     image: projectImage3,
     year: "2025",
     technologies: ["React", "Tailwind CSS", "JavaScript", "Node.js", "Express", "Supabase", "JWT", "RESTful", "Cursor AI Code Editor"],
@@ -26,8 +24,6 @@ const projects = [
   },
   {
     name: "CareerTrack Pro",
-    background: "#8F4529",
-    ink: "#EAE3D7",
     image: projectImage5,
     year: "2025",
     technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "React-PDF/Renderer", "Supabase", "Gemini API", "Cursor AI Code Editor"],
@@ -36,8 +32,6 @@ const projects = [
   },
   {
     name: "LinguaTalk",
-    background: "#A89777",
-    ink: "#1A1A1A",
     year: "2025",
     status: "in-development",
     dialogue: ["Hello!", "Bonjour !"],
@@ -46,8 +40,6 @@ const projects = [
   },
   {
     name: "Info Stream",
-    background: "#C9CBD3",
-    ink: "#1A1A1A",
     image: projectImage1,
     year: "2024",
     technologies: ["Java", "Android Studio", "REST API", "Material Design"],
@@ -56,8 +48,6 @@ const projects = [
   },
   {
     name: "Grandeur",
-    background: "#2B2E39",
-    ink: "#EAE3D7",
     image: projectImage2,
     year: "2022",
     technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
@@ -67,8 +57,6 @@ const projects = [
   },
   {
     name: "Trivia Quest",
-    background: "#EAE3D7",
-    ink: "#1A1A1A",
     image: projectImage4,
     year: "2023",
     technologies: ["Python", "Tkinter", "SQLite", "JSON"],
@@ -83,8 +71,6 @@ const ProjectPanel = ({ project }) => {
 
   // The name is sized from its length, so a longer or shorter one still spans the screen
   const style = {
-    '--panel-bg': project.background,
-    '--panel-ink': project.ink,
     '--name-length': project.name.length,
     '--word-length': Math.max(...words.map((word) => word.length)),
   };
