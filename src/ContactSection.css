@@ -634,4 +634,11 @@
 /* Light mode styling for specific icons */
 [data-theme='light'] .social-icon {
   filter: brightness(0) invert(0.2);
-} 
+}
+
+/* Keep the title clear of the fixed navbar when jumping to this section on small screens */
+@media (max-width: 768px) {
+  #contact {
+    scroll-margin-top: 40px;
+  }
+}

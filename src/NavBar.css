@@ -5,7 +5,7 @@
 .navbar-custom {
   background-color: var(--background-color) !important;
   color: var(--primary-text-color) !important;
-  width: calc(100% - 15px);
+  width: 100%;
   z-index: 1000;
   position: fixed !important;
   top: 0;
@@ -267,5 +267,18 @@
 
   .nav-logo {
     max-width: 100px !important;
+  }
+}
+
+/* Collapsed menu (below Bootstrap's lg breakpoint): keep controls at their natural width */
+@media (max-width: 991.98px) {
+  .lets-talk-btn {
+    display: inline-block !important;
+    margin: 0.5rem auto !important;
+  }
+
+  .form-select {
+    width: fit-content !important;
+    margin: 0 auto !important;
   }
 }
